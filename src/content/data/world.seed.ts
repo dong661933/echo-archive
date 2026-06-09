@@ -1,0 +1,255 @@
+import type { Chapter, DifficultyTier, DropTable, DropTableId, Stage, StageId } from '../schema'
+
+/* ============================================================
+ * 种子世界：难度档(全局共享)、章节、关卡、掉落表。生成器会续写更多章节/楼层/地牢。
+ * ============================================================ */
+
+export const DIFFICULTIES: Record<DifficultyTier['id'], DifficultyTier> = {
+  whisper: { id: 'whisper', name: '低语', levelMult: 1, statMult: 1, dropMult: 1 },
+  echo: { id: 'echo', name: '回响', levelMult: 1.4, statMult: 1.5, dropMult: 1.6, unlockAfter: 'whisper' },
+  dirge: { id: 'dirge', name: '挽歌', levelMult: 1.9, statMult: 2.3, dropMult: 2.4, unlockAfter: 'echo' },
+  oblivion: { id: 'oblivion', name: '湮灭', levelMult: 2.6, statMult: 3.6, dropMult: 3.6, unlockAfter: 'dirge' },
+}
+
+export const SEED_DROP_TABLES: Record<DropTableId, DropTable> = {
+  'dt.ch1': {
+    id: 'dt.ch1',
+    rolls: [2, 3],
+    guaranteed: [{ type: 'currency', currency: 'cinder', amount: [40, 70] }],
+    entries: [
+      { weight: 40, reward: { type: 'currency', currency: 'cinder', amount: [20, 40] } },
+      { weight: 22, reward: { type: 'currency', currency: 'shard', amount: [3, 7] } },
+      { weight: 14, reward: { type: 'currency', currency: 'runedust', amount: [4, 9] } },
+      { weight: 8, reward: { type: 'currency', currency: 'tuning', amount: [1, 2] } },
+      { weight: 9, reward: { type: 'rune-random', rarity: 'linger' } },
+      { weight: 7, reward: { type: 'echo-random', filter: { rarity: ['faint', 'linger'] } } },
+    ],
+  },
+  'dt.ch1.boss': {
+    id: 'dt.ch1.boss',
+    rolls: [3, 4],
+    guaranteed: [
+      { type: 'currency', currency: 'cinder', amount: [120, 180] },
+      { type: 'currency', currency: 'tuning', amount: 3 },
+    ],
+    entries: [
+      { weight: 30, reward: { type: 'currency', currency: 'shard', amount: [8, 16] } },
+      { weight: 18, reward: { type: 'currency', currency: 'astra', amount: [1, 3] } },
+      { weight: 16, reward: { type: 'currency', currency: 'catalyst', amount: [1, 2] } },
+      { weight: 18, reward: { type: 'rune-random', rarity: 'clear' } },
+      { weight: 12, reward: { type: 'echo-random', filter: { rarity: ['linger', 'clear'] } } },
+    ],
+  },
+  'dt.ch2': {
+    id: 'dt.ch2',
+    rolls: [2, 4],
+    guaranteed: [{ type: 'currency', currency: 'cinder', amount: [70, 110] }],
+    entries: [
+      { weight: 36, reward: { type: 'currency', currency: 'cinder', amount: [30, 60] } },
+      { weight: 22, reward: { type: 'currency', currency: 'shard', amount: [5, 11] } },
+      { weight: 14, reward: { type: 'currency', currency: 'runedust', amount: [6, 14] } },
+      { weight: 10, reward: { type: 'currency', currency: 'tuning', amount: [1, 3] } },
+      { weight: 10, reward: { type: 'rune-random', rarity: 'clear' } },
+      { weight: 8, reward: { type: 'echo-random', filter: { rarity: ['linger', 'clear'] } } },
+    ],
+  },
+  'dt.ch2.boss': {
+    id: 'dt.ch2.boss',
+    rolls: [3, 5],
+    guaranteed: [
+      { type: 'currency', currency: 'cinder', amount: [200, 280] },
+      { type: 'currency', currency: 'tuning', amount: 4 },
+      { type: 'currency', currency: 'catalyst', amount: [1, 3] },
+    ],
+    entries: [
+      { weight: 28, reward: { type: 'currency', currency: 'shard', amount: [12, 24] } },
+      { weight: 20, reward: { type: 'currency', currency: 'astra', amount: [2, 5] } },
+      { weight: 20, reward: { type: 'rune-random', rarity: 'resonant' } },
+      { weight: 16, reward: { type: 'echo-random', filter: { rarity: ['clear', 'resonant'] } } },
+      { weight: 16, reward: { type: 'currency', currency: 'catalyst', amount: [1, 2] } },
+    ],
+  },
+}
+
+const allDiff: DifficultyTier['id'][] = ['whisper', 'echo', 'dirge', 'oblivion']
+
+export const SEED_STAGES: Record<StageId, Stage> = {
+  'st.1.1': {
+    id: 'st.1.1',
+    chapter: 1,
+    index: 1,
+    kind: 'story',
+    name: '潮声渐弱',
+    description: '雾港的潮声一日轻过一日，像有谁在悄悄调低这个世界的音量。',
+    waves: [{ enemies: [{ enemyId: 'en.faded.tide', level: 1 }, { enemyId: 'en.faded.gale', level: 1 }] }],
+    dropTableId: 'dt.ch1',
+    baseEnemyLevel: 1,
+    staminaCost: 6,
+    recommendedPower: 400,
+    firstClearReward: [
+      { type: 'currency', currency: 'tuning', amount: 10 },
+      { type: 'currency', currency: 'cinder', amount: 200 },
+    ],
+    difficulties: ['whisper', 'echo', 'dirge', 'oblivion'],
+    narrativeId: 'nr.m02',
+  },
+  'st.1.2': {
+    id: 'st.1.2',
+    chapter: 1,
+    index: 2,
+    kind: 'story',
+    name: '灯熄之夜',
+    description: '守了四十年的灯，在某个无人记得的夜里，第一次没有亮起。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.lumen', level: 2 }] },
+      { enemies: [{ enemyId: 'en.faded.ember', level: 2 }, { enemyId: 'en.faded.tide', level: 2 }] },
+    ],
+    dropTableId: 'dt.ch1',
+    baseEnemyLevel: 2,
+    staminaCost: 6,
+    recommendedPower: 700,
+    firstClearReward: [{ type: 'currency', currency: 'tuning', amount: 6 }],
+    difficulties: allDiff,
+    narrativeId: 'nr.lamp.1',
+  },
+  'st.1.3': {
+    id: 'st.1.3',
+    chapter: 1,
+    index: 3,
+    kind: 'story',
+    name: '缄默的滩',
+    description: '退潮露出的滩涂上，散落着无人认领的名字。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.tide', level: 3 }, { enemyId: 'en.faded.umbra', level: 3 }] },
+      { enemies: [{ enemyId: 'en.faded.tide', level: 4 }, { enemyId: 'en.faded.gale', level: 3 }] },
+    ],
+    dropTableId: 'dt.ch1',
+    baseEnemyLevel: 3,
+    staminaCost: 8,
+    recommendedPower: 1100,
+    firstClearReward: [{ type: 'currency', currency: 'shard', amount: 30 }],
+    difficulties: allDiff,
+  },
+  'st.1.4': {
+    id: 'st.1.4',
+    chapter: 1,
+    index: 4,
+    kind: 'dungeon',
+    name: '噬忆来临',
+    description: '一张只会吞咽记忆的口，正缓缓逼近灯塔。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.umbra', level: 4 }, { enemyId: 'en.faded.tide', level: 4 }] },
+      { enemies: [{ enemyId: 'en.construct.maw', level: 6 }] },
+    ],
+    dropTableId: 'dt.ch1',
+    baseEnemyLevel: 5,
+    staminaCost: 8,
+    recommendedPower: 1600,
+    firstClearReward: [
+      { type: 'currency', currency: 'catalyst', amount: 2 },
+      { type: 'currency', currency: 'tuning', amount: 6 },
+    ],
+    difficulties: allDiff,
+  },
+  'st.1.5': {
+    id: 'st.1.5',
+    chapter: 1,
+    index: 5,
+    kind: 'boss',
+    name: '没顶之潮',
+    description: '它要淹没整座雾港，连同那点不肯熄灭的灯。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.tide', level: 6 }, { enemyId: 'en.faded.umbra', level: 6 }] },
+      { enemies: [{ enemyId: 'en.boss.tideveil', level: 8 }] },
+    ],
+    dropTableId: 'dt.ch1.boss',
+    baseEnemyLevel: 8,
+    staminaCost: 12,
+    recommendedPower: 2600,
+    firstClearReward: [
+      { type: 'echo', echoId: 'ech.lampkeeper.bell' },
+      { type: 'currency', currency: 'tuning', amount: 12 },
+    ],
+    difficulties: allDiff,
+    bossId: 'en.boss.tideveil',
+    narrativeId: 'nr.lamp.3',
+  },
+
+  'st.2.1': {
+    id: 'st.2.1',
+    chapter: 2,
+    index: 1,
+    kind: 'story',
+    name: '停摆之城',
+    description: '钟楼的指针停在某个再无人记得的时刻，城也随之凝固。',
+    waves: [{ enemies: [{ enemyId: 'en.faded.terra', level: 10 }, { enemyId: 'en.faded.aether', level: 10 }] }],
+    dropTableId: 'dt.ch2',
+    baseEnemyLevel: 10,
+    staminaCost: 10,
+    recommendedPower: 4200,
+    firstClearReward: [{ type: 'currency', currency: 'tuning', amount: 8 }],
+    difficulties: allDiff,
+    unlock: { kind: 'stageClear', stageId: 'st.1.5' },
+    narrativeId: 'nr.m03',
+  },
+  'st.2.2': {
+    id: 'st.2.2',
+    chapter: 2,
+    index: 2,
+    kind: 'floor',
+    name: '齿轮深处',
+    description: '越往钟楼深处，时间错得越离谱。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.aether', level: 12 }, { enemyId: 'en.faded.terra', level: 12 }] },
+      { enemies: [{ enemyId: 'en.construct.maw', level: 13 }, { enemyId: 'en.faded.aether', level: 12 }] },
+    ],
+    dropTableId: 'dt.ch2',
+    baseEnemyLevel: 12,
+    staminaCost: 12,
+    recommendedPower: 5200,
+    firstClearReward: [{ type: 'currency', currency: 'shard', amount: 40 }],
+    difficulties: allDiff,
+  },
+  'st.2.3': {
+    id: 'st.2.3',
+    chapter: 2,
+    index: 3,
+    kind: 'boss',
+    name: '停摆钟摆',
+    description: '它一停，时间便开始遗忘自己。让它，重新摆动。',
+    waves: [
+      { enemies: [{ enemyId: 'en.faded.aether', level: 14 }, { enemyId: 'en.faded.terra', level: 14 }] },
+      { enemies: [{ enemyId: 'en.boss.pendulum', level: 16 }] },
+    ],
+    dropTableId: 'dt.ch2.boss',
+    baseEnemyLevel: 16,
+    staminaCost: 14,
+    recommendedPower: 7000,
+    firstClearReward: [
+      { type: 'echo', echoId: 'ech.sig.brassorrery' },
+      { type: 'currency', currency: 'tuning', amount: 14 },
+    ],
+    difficulties: allDiff,
+    bossId: 'en.boss.pendulum',
+    narrativeId: 'nr.m04',
+  },
+}
+
+export const SEED_CHAPTERS: Chapter[] = [
+  {
+    id: 1,
+    name: '雾港的余响',
+    subtitle: '一盏不肯熄灭的灯',
+    intro: '你接手这座档案馆的第一桩归档，来自一座正在被海与遗忘一同淹没的雾港。',
+    stageIds: ['st.1.1', 'st.1.2', 'st.1.3', 'st.1.4', 'st.1.5'],
+    hue: 202,
+  },
+  {
+    id: 2,
+    name: '停摆的钟楼',
+    subtitle: '时间忘了自己',
+    intro: '雾港之后，残响指引你来到一座指针停摆的城。这里的时间，正在遗忘如何流动。',
+    stageIds: ['st.2.1', 'st.2.2', 'st.2.3'],
+    hue: 268,
+  },
+]

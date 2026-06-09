@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="回响档案馆">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#141b2b"/>
+      <stop offset="62%" stop-color="#0d1220"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </radialGradient>
+    <linearGradient id="seam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7fe3d6" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#7fe3d6" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#e9f7f3" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#7fe3d6" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7fe3d6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- 残响：自夹缝向外的同心回波 -->
+  <g fill="none" stroke="#cfe9e3" stroke-linecap="round" opacity="0.9">
+    <circle cx="256" cy="256" r="58" stroke-opacity="0.55" stroke-width="3"/>
+    <circle cx="256" cy="256" r="104" stroke-opacity="0.34" stroke-width="2.5"/>
+    <circle cx="256" cy="256" r="150" stroke-opacity="0.18" stroke-width="2"/>
+    <circle cx="256" cy="256" r="196" stroke-opacity="0.09" stroke-width="1.5"/>
+  </g>
+
+  <!-- 夹缝：贯穿中轴的褪色之光 -->
+  <rect x="248" y="40" width="16" height="432" rx="8" fill="url(#seam)" filter="url(#soft)"/>
+  <rect x="252.5" y="48" width="7" height="416" rx="3.5" fill="#f2fbf8"/>
+
+  <!-- 静点：被归档的那一件 -->
+  <circle cx="256" cy="256" r="12" fill="#f6c177"/>
+  <circle cx="256" cy="256" r="12" fill="none" stroke="#f6c177" stroke-opacity="0.5" stroke-width="6" filter="url(#soft)"/>
+</svg>

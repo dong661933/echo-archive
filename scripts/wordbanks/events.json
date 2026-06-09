@@ -1,0 +1,88 @@
+{
+  "events": [
+    {
+      "key": "tide-of-fading",
+      "name": "褪色潮汐",
+      "kind": "rush",
+      "description": "遗忘短暂涨潮，馆外漂来成片濒临消散的残响，需在退潮前尽快归档。",
+      "flavor": "潮水退去时，没人记得它带走了什么。"
+    },
+    {
+      "key": "drifting-shelf",
+      "name": "漂流的书架",
+      "kind": "pool",
+      "description": "一座无主的书架顺着夹缝漂入馆中，抽取其间的残响，直到它再度漂远。",
+      "flavor": "它从哪来，又要去哪，连书脊上的字都已忘了。"
+    },
+    {
+      "key": "the-last-lamplight",
+      "name": "最后一盏灯",
+      "kind": "login",
+      "description": "连续守夜者每夜可在长廊尽头点亮一盏灯，灯下会留下当日漂来的残响。",
+      "flavor": "你来，灯就还亮着；你不来，也没人会怪你。"
+    },
+    {
+      "key": "echoes-of-one-life",
+      "name": "一个人的一生",
+      "kind": "stage",
+      "description": "循着某位早已被忘却者的生平逐层深入，每一段落归档一程其残响。",
+      "flavor": "从他的初啼，走到他无人送别的黄昏。"
+    },
+    {
+      "key": "city-that-sank",
+      "name": "沉没之城",
+      "kind": "stage",
+      "description": "一座整体褪色的城自记忆深处浮起，逐街区探访并打捞其残响。",
+      "flavor": "钟楼仍在报时，只是没有人听见，也没有人离开。"
+    },
+    {
+      "key": "the-unkept-promise",
+      "name": "未守的约",
+      "kind": "challenge",
+      "description": "唤醒一桩被遗弃的承诺与之对峙，替它把没说完的话说完。",
+      "flavor": "她等的人没来，可那句等待本身，始终没散。"
+    },
+    {
+      "key": "season-of-mist",
+      "name": "薄雾时节",
+      "kind": "pool",
+      "description": "雾起时分，轮廓模糊的情绪类残响成群浮现，限时辨认与收容。",
+      "flavor": "说不清是哀是喜的那些，最先被雾领走。"
+    },
+    {
+      "key": "the-misremembered",
+      "name": "记错的人",
+      "kind": "challenge",
+      "description": "面对一缕被记忆篡改的残响，在数次对照中还其本来的面目。",
+      "flavor": "人们记住了她的好，于是连她真正的样子都忘了。"
+    },
+    {
+      "key": "the-lost-craft",
+      "name": "失传的手艺",
+      "kind": "stage",
+      "description": "追溯一门无人继承的造物之术，分阶段复现其工序以唤回残响。",
+      "flavor": "最后一双手停下时，这世上便再没有这种光泽。"
+    },
+    {
+      "key": "between-two-rains",
+      "name": "两场雨之间",
+      "kind": "rush",
+      "description": "前一场雨与后一场雨的短暂晴隙里，趁残响未被冲淡尽快收拢。",
+      "flavor": "中间这点干燥的时光，是它仅有的喘息。"
+    },
+    {
+      "key": "the-returning",
+      "name": "归来者",
+      "kind": "login",
+      "description": "久未现身者再度推门时，馆中为其封存的旧残响将悉数奉还。",
+      "flavor": "门一直没锁，灰落了一层，等的就是你这一推。"
+    },
+    {
+      "key": "the-final-archiving",
+      "name": "最后的归档",
+      "kind": "challenge",
+      "description": "在某段记忆彻底消散之前，倾力将其完整收容的一场孤注。",
+      "flavor": "再迟一刻，连这份不舍，也将无人记得。"
+    }
+  ]
+}
